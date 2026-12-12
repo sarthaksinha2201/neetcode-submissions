@@ -1,0 +1,21 @@
+class Solution:
+    def lengthOfLongestSubstring(self, s: str) -> int:
+        seen = set()
+        l, r = 0, 0
+        f_length = 0
+
+        while r < len(s):
+
+            while s[r] in seen:
+                seen.remove(s[l])
+                l += 1
+            seen.add(s[r])    
+
+            f_length = max(r - l + 1, f_length)    
+            r += 1
+            
+        return f_length        
+
+
+
+        
